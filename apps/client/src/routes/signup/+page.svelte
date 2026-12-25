@@ -230,13 +230,14 @@
     // exact retained signature; never sign a replacement for that identity.
     if(summary?.operation&&!pending.operation){pending.operation=summary.operation;pending.did=summary.did;await persist();}
     if(summary?.state==="awaiting-monitor"&&!pending.operation)throw new Error("Original signed identity is unavailable");
+    const hadOperation=Boolean(pending.operation);
     const raw=decodeBase64Url(secretText,32);try{await prepareAndSign(raw);}finally{raw.fill(0);}
     if(fromPackage&&summary?.state==="recovery-required"){
       summary=checkSummary(await request(`/api/v1/signup/${pending.signupId}/verify-backup`,{backupVerified:true,operationDigest:await recoveryOperationDigest($state.snapshot(pending.operation!))},pending.token),pending);
     }
     if(["passkey-enrollment","sign-in-required","enrollment-expired"].includes(summary?.state??"")){selectAccountScreen();return;}
     if(summary?.state==="awaiting-monitor"){go("activating");attempts=0;retryAt=Date.now()+1000;return;}
-    if(!fromPackage&&pending.version===2&&summary?.state==="recovery-required"){go("verify");return;}
+    if(!fromPackage&&pending.version===2&&summary?.state==="recovery-required"){if(!hadOperation){downloaded=false;go("save");return;}go("verify");return;}
     if(!fromPackage&&pending.version===1){secret=secretText;downloaded=false;go("save");return;}
     go("email");await sendCode();
   }
