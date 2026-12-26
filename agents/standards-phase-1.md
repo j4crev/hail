@@ -9,11 +9,10 @@ still open.
 ## Digest dictionaries
 
 [Content-Digest validation](../apps/server/src/http/content-digest.ts) replaces the
-single exact-string check shared by body and attachment retrieval. It uses pinned
-`structured-headers` 2.1.1 with a temporary date-parser correction following
-[upstream PR #89](https://github.com/evert/structured-headers/pull/89), already open
-when checked. [Patch maintenance notes](../patches/README.md) define removal and
-regression gates. Container install stages include the patch before installing.
+single exact-string check shared by body and attachment retrieval. It originally
+used pinned `structured-headers` 2.1.1 with a temporary date-parser patch following
+[upstream PR #89](https://github.com/evert/structured-headers/pull/89); that patch
+and `patches/` were removed once upstream released `structured-headers` 2.1.2.
 
 The profile accepts legal dictionaries/parameters, checks all present SHA-256 and
 SHA-512 digests, and bounds combined ASCII field input to 8192 octets and the
