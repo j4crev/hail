@@ -90,7 +90,7 @@
     },
     "apps/server": {
       "name": "hail-server-ts",
-      "version": "0.0.0",
+      "version": "0.4.3",
       "dependencies": {
         "@atproto/common": "0.8.1",
         "@atproto/crypto": "0.5.4",
@@ -105,7 +105,7 @@
         "ipaddr.js": "2.2.0",
         "mailauth": "8.0.4",
         "multiformats": "13.4.2",
-        "structured-headers": "2.1.1",
+        "structured-headers": "2.1.2",
         "web-push": "4.0.0",
       },
       "devDependencies": {
@@ -189,9 +189,6 @@
         "vitest": "5.0.5",
       },
     },
-  },
-  "patchedDependencies": {
-    "structured-headers@2.1.1": "patches/structured-headers@2.1.1.patch",
   },
   "overrides": {
     "cookie": "0.7.2",
@@ -1123,7 +1120,7 @@
 
     "strnum": ["strnum@2.5.1", "", { "dependencies": { "anynum": "^1.0.1" } }, "sha512-UM4nTLWzQiDBseVxUGxN0wJzIk0UU89Qi7pKXz9qISo+lhviJikTuikBsK/oFRlpvYHvSdz0TVoLyQ+sEpYwxA=="],
 
-    "structured-headers": ["structured-headers@2.1.1", "", {}, "sha512-Ub9mpW7mtzUC7yM7Vrl+CwvHvXa4WhKWROUM9YKmkOsI55dMSg2rhiA7Q5vwRixQk1ndQ2m8YiM6YhO+GJn9LQ=="],
+    "structured-headers": ["structured-headers@2.1.2", "", {}, "sha512-qguEvNKhzYRW5PgSO5QNKrLAaabAFDiHvaK7ysumSv+pqgXZHbVxrUCr5EhAl4Qxr5QrTFLxQkFQghNYg77Ulw=="],
 
     "supports-color": ["supports-color@8.1.1", "", { "dependencies": { "has-flag": "^4.0.0" } }, "sha512-MpUEN2OodtUzxvKQl72cUF7RQ5EiHsGvSsVG0ia9c5RbWGL2CI4C7EpPS8UTBIplnlzZiNuV56w+FuNxy3ty2Q=="],
 

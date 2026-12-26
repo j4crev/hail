@@ -51,7 +51,7 @@
     "ipaddr.js": "2.2.0",
     "mailauth": "8.0.4",
     "multiformats": "13.4.2",
-    "structured-headers": "2.1.1",
+    "structured-headers": "2.1.2",
     "web-push": "4.0.0"
   },
   "devDependencies": {
